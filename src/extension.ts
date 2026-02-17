@@ -7,6 +7,7 @@ import {
   showPathological
 } from "./commands/pathological";
 import { DirectoryPanel } from "./panels/directory-panel";
+import { AsciinemaEditorProvider } from "./panels/asciinema-panel";
 import { PathologicalStats } from "./types/pathological-stats";
 
 /**
@@ -121,6 +122,9 @@ export function activate(context: ExtensionContext) {
   context.subscriptions.push(getFileSystemTreeDisposable);
   context.subscriptions.push(getFileSystemFlatListDisposable);
   context.subscriptions.push(getFileSystemStatsDisposable);
+
+  // Register the asciinema custom editor
+  context.subscriptions.push(AsciinemaEditorProvider.register(context));
 
   console.log("Pathological extension activated.");
 }
